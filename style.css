@@ -2,17 +2,19 @@
   color-scheme: light;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC",
     "Microsoft YaHei", sans-serif;
-  color: #29352e;
-  background: #f6f4ec;
+  color: #28372d;
+  background: #f4f1e8;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --paper: #fffefa;
-  --ink-soft: #748077;
-  --line: #e7e5da;
-  --green: #357451;
-  --red: #bd5a51;
-  --red-soft: #fbefeb;
-  --shadow: 0 12px 32px rgb(52 61 46 / 6%);
+  --paper: #fffdf7;
+  --paper-raised: #fffefa;
+  --ink-soft: #718076;
+  --line: #e5e2d6;
+  --green: #347652;
+  --green-dark: #285d40;
+  --red: #bd5b50;
+  --red-soft: #faeeea;
+  --shadow: 0 16px 38px rgb(61 67 48 / 7%), 0 2px 6px rgb(61 67 48 / 3%);
 }
 
 * {
@@ -23,10 +25,12 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  padding: 48px 24px 72px;
+  padding: 54px 24px 80px;
   background:
-    radial-gradient(ellipse at 10% 0%, rgb(230 235 215 / 55%), transparent 34rem),
-    #f6f4ec;
+    radial-gradient(ellipse at 5% 2%, rgb(221 229 206 / 62%), transparent 31rem),
+    radial-gradient(ellipse at 98% 20%, rgb(241 226 202 / 52%), transparent 28rem),
+    repeating-linear-gradient(0deg, rgb(118 105 75 / 1.5%) 0 1px, transparent 1px 5px),
+    #f4f1e8;
 }
 
 button,
@@ -41,20 +45,32 @@ button {
 }
 
 .ledger {
-  width: min(100%, 920px);
+  width: min(100%, 960px);
   margin: 0 auto;
 }
 
 .page-header {
-  margin-bottom: 30px;
+  position: relative;
+  margin-bottom: 34px;
+  padding: 0 0 21px 2px;
+}
+
+.page-header::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #c8cdbb, rgb(200 205 187 / 12%));
+  content: "";
 }
 
 .eyebrow {
-  margin: 0 0 8px;
-  color: #879287;
+  margin: 0 0 9px;
+  color: #7d897c;
   font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.13em;
 }
 
 h1,
@@ -64,54 +80,87 @@ p {
 }
 
 h1 {
-  margin-bottom: 8px;
+  margin-bottom: 9px;
   font-family: Georgia, "Noto Serif CJK SC", "Songti SC", serif;
-  font-size: clamp(2rem, 5vw, 2.8rem);
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: clamp(2.15rem, 5vw, 3rem);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
 }
 
 .page-intro {
   margin-bottom: 0;
   color: var(--ink-soft);
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   line-height: 1.7;
 }
 
 .summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 22px;
+  gap: 16px;
+  margin-bottom: 24px;
 }
 
 .summary-card,
 .panel {
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 17px;
   background: var(--paper);
   box-shadow: var(--shadow);
 }
 
 .summary-card {
+  position: relative;
+  overflow: hidden;
   min-width: 0;
-  padding: 20px 22px;
+  padding: 22px 23px 24px;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.summary-card::before {
+  position: absolute;
+  top: 0;
+  right: 18px;
+  left: 18px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: #aab9a4;
+  content: "";
+}
+
+.summary-card--income::before {
+  background: #6d9d7d;
+}
+
+.summary-card--expense::before {
+  background: #d58a7d;
+}
+
+.summary-card--balance::before {
+  background: #9c9b6c;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 19px 42px rgb(61 67 48 / 10%), 0 3px 8px rgb(61 67 48 / 4%);
 }
 
 .summary-card h2 {
-  margin-bottom: 10px;
+  margin-bottom: 13px;
   color: var(--ink-soft);
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 0.84rem;
+  font-weight: 650;
+  letter-spacing: 0.025em;
 }
 
 .summary-amount {
   overflow-wrap: anywhere;
   margin-bottom: 0;
-  font-size: clamp(1.25rem, 3.4vw, 1.8rem);
+  font-size: clamp(1.35rem, 3.6vw, 1.95rem);
   font-variant-numeric: tabular-nums;
-  font-weight: 650;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
 .summary-card--income .summary-amount,
@@ -125,15 +174,20 @@ h1 {
 }
 
 .summary-card--balance {
-  background-color: #f2f3e8;
+  border-color: #daddca;
+  background: linear-gradient(145deg, #f3f4e9, #eeefe2);
 }
 
 .panel {
-  padding: 26px;
+  padding: 28px;
+  border-color: rgb(224 222 210 / 90%);
 }
 
 .backup-panel {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(230 237 224 / 40%), transparent 17rem),
+    var(--paper);
 }
 
 .backup-intro {
@@ -147,17 +201,18 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
 }
 
 .button--secondary {
-  border: 1px solid #cfd8ce;
-  color: #355d43;
-  background: #f5f8f2;
+  border: 1px solid #cbd6c9;
+  color: #315d42;
+  background: #f4f7ef;
 }
 
 .button--secondary:hover {
-  background: #eaf1e8;
+  border-color: #b7c9b7;
+  background: #eaf1e6;
 }
 
 .button--danger {
@@ -195,10 +250,10 @@ h1 {
   display: grid;
   gap: 14px;
   margin-top: 18px;
-  border: 1px solid #dfe5d8;
-  border-radius: 10px;
+  border: 1px solid #dce4d6;
+  border-radius: 12px;
   padding: 16px;
-  background: #f8f9f3;
+  background: rgb(246 248 240 / 88%);
 }
 
 .import-review h3 {
@@ -221,7 +276,7 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .section-heading .eyebrow {
@@ -231,8 +286,9 @@ h1 {
 .section-heading h2 {
   margin-bottom: 0;
   font-family: Georgia, "Noto Serif CJK SC", "Songti SC", serif;
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-size: 1.42rem;
+  font-weight: 650;
+  letter-spacing: 0.015em;
 }
 
 .form-grid {
@@ -265,14 +321,14 @@ h1 {
 .field select,
 .field textarea {
   width: 100%;
-  min-height: 44px;
-  border: 1px solid #dedfd5;
-  border-radius: 8px;
-  padding: 10px 12px;
+  min-height: 46px;
+  border: 1px solid #dedfd2;
+  border-radius: 9px;
+  padding: 11px 13px;
   color: #29352e;
-  background: #fff;
+  background: #fffefa;
   outline: none;
-  transition: border-color 140ms ease, box-shadow 140ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
 
 .field textarea {
@@ -289,8 +345,9 @@ h1 {
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  border-color: #76a486;
-  box-shadow: 0 0 0 3px rgb(86 142 105 / 14%);
+  border-color: #75a183;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(86 142 105 / 13%);
 }
 
 .form-footer {
@@ -322,22 +379,28 @@ h1 {
 }
 
 .button {
-  min-height: 44px;
+  min-height: 46px;
   border: 0;
-  border-radius: 8px;
-  padding: 10px 18px;
+  border-radius: 9px;
+  padding: 11px 19px;
   font-weight: 650;
-  transition: background-color 140ms ease, transform 140ms ease;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
 }
 
 .button--primary {
   flex: 0 0 auto;
   color: white;
-  background: var(--green);
+  background: linear-gradient(145deg, #3c8059, var(--green-dark));
+  box-shadow: 0 4px 10px rgb(43 94 64 / 15%);
 }
 
 .button--primary:hover {
-  background: #286343;
+  background: linear-gradient(145deg, #34744f, #214f36);
+  box-shadow: 0 6px 14px rgb(43 94 64 / 20%);
 }
 
 .button:active {
@@ -351,26 +414,26 @@ h1 {
 }
 
 .entries-section {
-  margin-top: 34px;
+  margin-top: 38px;
 }
 
 .entries-heading {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .empty-state {
-  border: 1px dashed #d5d9cd;
-  border-radius: 12px;
-  padding: 34px 20px;
+  border: 1px dashed #cbd2c2;
+  border-radius: 15px;
+  padding: 40px 22px;
   color: var(--ink-soft);
-  background: rgb(255 254 250 / 65%);
+  background: rgb(255 253 247 / 78%);
   text-align: center;
   line-height: 1.7;
 }
 
 .entry-list {
   display: grid;
-  gap: 10px;
+  gap: 11px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -380,12 +443,19 @@ h1 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px 18px;
-  background: var(--paper);
+  gap: 18px;
+  border: 1px solid #e6e3d8;
+  border-radius: 14px;
+  padding: 17px 19px;
+  background: var(--paper-raised);
   box-shadow: 0 5px 16px rgb(52 61 46 / 4%);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.entry-card:hover {
+  transform: translateY(-1px);
+  border-color: #d4d9ca;
+  box-shadow: 0 9px 22px rgb(52 61 46 / 7%);
 }
 
 .entry-main {
@@ -402,8 +472,8 @@ h1 {
 .entry-category {
   overflow-wrap: anywhere;
   margin: 0;
-  font-size: 1rem;
-  font-weight: 650;
+  font-size: 1.02rem;
+  font-weight: 700;
 }
 
 .entry-date {
@@ -429,7 +499,7 @@ h1 {
 
 .entry-amount {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
   white-space: nowrap;
@@ -437,11 +507,12 @@ h1 {
 
 .delete-button {
   border: 0;
-  border-radius: 6px;
-  padding: 7px 8px;
-  color: #8a726c;
+  border-radius: 7px;
+  padding: 8px 9px;
+  color: #897a73;
   background: transparent;
   font-size: 0.8rem;
+  transition: color 140ms ease, background-color 140ms ease;
 }
 
 .delete-button:hover {
@@ -451,20 +522,21 @@ h1 {
 
 @media (max-width: 640px) {
   body {
-    padding: 30px 16px 48px;
+    padding: 32px 16px 52px;
   }
 
   .page-header {
-    margin-bottom: 22px;
+    margin-bottom: 24px;
+    padding-bottom: 17px;
   }
 
   .summary {
-    gap: 8px;
-    margin-bottom: 16px;
+    gap: 9px;
+    margin-bottom: 18px;
   }
 
   .summary-card {
-    padding: 14px 12px;
+    padding: 17px 13px 18px;
   }
 
   .summary-card h2 {
@@ -473,11 +545,11 @@ h1 {
   }
 
   .summary-amount {
-    font-size: clamp(1.05rem, 4vw, 1.45rem);
+    font-size: clamp(1.05rem, 4vw, 1.5rem);
   }
 
   .panel {
-    padding: 20px 16px;
+    padding: 22px 17px;
   }
 
   .backup-actions .button {
@@ -489,12 +561,12 @@ h1 {
   }
 
   .entries-section {
-    margin-top: 28px;
+    margin-top: 30px;
   }
 
   .entry-card {
     gap: 10px;
-    padding: 14px 12px;
+    padding: 15px 13px;
   }
 
   .entry-actions {
@@ -523,5 +595,16 @@ h1 {
 
   .button--primary {
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
